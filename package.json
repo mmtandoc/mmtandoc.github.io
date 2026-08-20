@@ -12,7 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@iconify-json/lucide": "^1.2.124",
+    "@iconify-json/simple-icons": "^1.2.93",
     "astro": "^6.4.7",
+    "astro-icon": "^1.2.0",
     "glightbox": "^3.3.1",
     "marked": "^18.0.10"
   }

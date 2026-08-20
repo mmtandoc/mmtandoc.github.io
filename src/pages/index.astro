@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { Icon } from 'astro-icon/components';
 import { formatProjectContext, profile } from '../data/profile';
 
 const contactLinks = [
-	{ label: 'GitHub', href: profile.github },
-	{ label: 'LinkedIn', href: profile.linkedin },
-	{ label: 'Email', href: profile.email ? `mailto:${profile.email}` : '' },
+	{ label: 'GitHub', href: profile.github, icon: 'simple-icons:github', external: true },
+	{ label: 'LinkedIn', href: profile.linkedin, icon: 'simple-icons:linkedin', external: true },
+	{ label: 'Email me', href: profile.email ? `mailto:${profile.email}` : '', icon: 'lucide:mail', external: false },
 ].filter((link) => link.href);
 ---
 
@@ -24,10 +25,11 @@ const contactLinks = [
 					{contactLinks.map((link) => (
 						<a
 							href={link.href}
-							target={link.href.startsWith('http') ? '_blank' : undefined}
-							rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+							target={link.external ? '_blank' : undefined}
+							rel={link.external ? 'noreferrer' : undefined}
 						>
-							{link.label}
+							<Icon name={link.icon} size={18} class="contact-icon" aria-hidden="true" />
+							<span>{link.label}</span>
 						</a>
 					))}
 				</div>
@@ -201,17 +203,32 @@ const contactLinks = [
 	}
 
 	.button-group a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-height: 44px;
 		padding: 0.6rem 1.2rem;
 		border: 1px solid var(--border);
 		border-radius: 4px;
 		font-size: 0.95rem;
+		line-height: 1;
 		transition: all 0.2s;
+	}
+
+	.button-group :global(.contact-icon) {
+		flex: 0 0 auto;
 	}
 
 	.button-group a:hover {
 		border-color: var(--primary);
 		background: var(--bg-light);
 		text-decoration: none;
+	}
+
+	.button-group a:focus-visible {
+		outline: 2px solid var(--primary);
+		outline-offset: 2px;
 	}
 
 	.grid-2 {
