@@ -1,0 +1,83 @@
+---
+import { profile } from '../data/profile';
+---
+
+<header class="site-header">
+    <a href="/" class="identity" aria-label={`${profile.name} home`}>
+        <span class="identity-name">{profile.name}</span>
+        <span class="identity-title">{profile.title}</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+        <a href="/#projects">Projects</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header>
+
+<style>
+    .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem 0;
+        margin-bottom: 3rem;
+    }
+
+    .identity {
+        color: var(--text);
+        text-decoration: none;
+        display: grid;
+        gap: 0.1rem;
+    }
+
+    .identity:hover {
+        text-decoration: none;
+    }
+
+    .identity-name {
+        font-size: 1.15rem;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    .identity-title {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    nav {
+        display: flex;
+        gap: 1.25rem;
+        font-size: 0.95rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    nav a {
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+        padding-bottom: 2px;
+        transition: border-color 0.2s;
+    }
+
+    nav a:hover {
+        border-bottom-color: var(--primary);
+        text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+        .site-header {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        nav {
+            justify-content: flex-start;
+        }
+    }
+</style>

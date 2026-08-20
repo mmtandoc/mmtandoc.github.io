@@ -1,0 +1,369 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile } from '../../data/profile';
+import { marked } from 'marked';
+
+// Generate static paths for all projects
+export function getStaticPaths() {
+	return profile.projects.map((project) => ({
+		params: { slug: project.slug },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: typeof profile.projects[0];
+}
+
+const { project } = Astro.props;
+
+// Find the project from the slug (fallback in case getStaticPaths isn't used)
+const currentProject = project || profile.projects.find((p) => p.slug === Astro.params.slug);
+
+if (!currentProject) {
+	return new Response(null, { status: 404 });
+}
+
+const renderMarkdown = (content: string) => marked.parse(content, { async: false }) as string;
+---
+
+<Layout title={`${currentProject.title} | ${profile.name}`} description={currentProject.description}>
+	<div class="wrapper">
+		<SiteHeader />
+
+		<main class="project-detail">
+			<div class="back">
+				<a href="/#projects">Back to projects</a>
+			</div>
+
+			<article>
+				<h1>{currentProject.title}</h1>
+				{currentProject.subtitle && <p class="subtitle">{currentProject.subtitle}</p>}
+				{
+					(currentProject.role || currentProject.status || currentProject.period) && (
+						<ul class="project-facts">
+							{currentProject.role && <li><strong>Role:</strong> {currentProject.role}</li>}
+							{currentProject.status && <li><strong>Status:</strong> {currentProject.status}</li>}
+							{currentProject.period && <li><strong>Period:</strong> {currentProject.period}</li>}
+						</ul>
+					)
+				}
+				<ul class="tags project-stack">
+					{currentProject.stack.map((tech) => (
+						<li>{tech}</li>
+					))}
+				</ul>
+
+				{
+					currentProject.image ? (
+						<figure>
+							<img src={currentProject.image.src} alt={currentProject.image.alt} />
+							{currentProject.image.caption && <figcaption>{currentProject.image.caption}</figcaption>}
+						</figure>
+					) : (
+						<div class="project-placeholder" aria-hidden="true">
+							<span>{currentProject.title}</span>
+						</div>
+					)
+				}
+
+				<div class="content">
+					{currentProject.sections?.map((section) => (
+						<section>
+							<h2>{section.heading}</h2>
+							<div class="section-content" set:html={renderMarkdown(section.content)} />
+						</section>
+					))}
+
+					<section>
+						<h2>Tech Stack</h2>
+						{currentProject.stackGroups && currentProject.stackGroups.length > 0 ? (
+							<div class="stack-groups">
+								{currentProject.stackGroups.map((group) => (
+									<div class="stack-group">
+										<h3>{group.label}</h3>
+										<ul class="tags">
+											{group.items.map((tech) => (
+												<li>{tech}</li>
+											))}
+										</ul>
+									</div>
+								))}
+							</div>
+						) : (
+							<ul class="tags">
+								{currentProject.stack.map((tech) => (
+									<li>{tech}</li>
+								))}
+							</ul>
+						)}
+					</section>
+
+					{
+						currentProject.screenshots && currentProject.screenshots.length > 0 && (
+							<section>
+								<h2>Screenshots</h2>
+								<div class="gallery">
+									{currentProject.screenshots.map((screenshot) => {
+										return (
+											<a href={screenshot.src} class="gallery-link" data-caption={screenshot.caption}>
+												<img src={screenshot.src} alt={screenshot.alt} />
+											</a>
+										);
+									})}
+								</div>
+							</section>
+						)
+					}
+
+					{
+						currentProject.links && currentProject.links.length > 0 && (
+							<div class="cta-links">
+								{currentProject.links.map((link) => (
+									<a href={link.href} target="_blank" rel="noreferrer" class="button">
+										{link.label} →
+									</a>
+								))}
+							</div>
+						)
+					}
+				</div>
+			</article>
+		</main>
+	</div>
+</Layout>
+
+<script>
+	import GLightbox from 'glightbox';
+	import 'glightbox/dist/css/glightbox.min.css';
+
+	GLightbox({
+		selector: '.gallery-link',
+	});
+</script>
+
+<style>
+	:root {
+		--primary: #0066cc;
+		--text: #222;
+		--text-muted: #666;
+		--border: #e0e0e0;
+		--bg-light: #fafafa;
+	}
+
+	.wrapper {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+	}
+
+	.back {
+		margin-bottom: 2rem;
+	}
+
+	.back a {
+		color: var(--primary);
+		text-decoration: none;
+		font-size: 0.95rem;
+	}
+
+	.back a:hover {
+		text-decoration: underline;
+	}
+
+	h1 {
+		font-size: 2.5rem;
+		margin: 1rem 0 0.5rem;
+		line-height: 1.1;
+	}
+
+	.subtitle {
+		margin: 0 0 0.5rem;
+		font-size: 1.05rem;
+		color: var(--text);
+	}
+
+	h2 {
+		font-size: 1.5rem;
+		margin: 2rem 0 1rem;
+	}
+
+	p {
+		margin: 1rem 0;
+		line-height: 1.6;
+		color: var(--text-muted);
+	}
+
+	.project-facts {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		color: var(--text-muted);
+	}
+
+	.project-facts li {
+		font-size: 0.95rem;
+	}
+
+	figure {
+		margin: 2rem 0;
+		padding: 0;
+	}
+
+	figcaption {
+		margin-top: 0.75rem;
+		font-size: 0.95rem;
+		color: var(--text-muted);
+	}
+
+	img {
+		width: 100%;
+		height: auto;
+		border-radius: 6px;
+		border: 1px solid var(--border);
+	}
+
+	.project-placeholder {
+		min-height: 280px;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		margin: 2rem 0;
+		display: grid;
+		place-items: center;
+		background:
+			linear-gradient(135deg, rgba(0, 102, 204, 0.08), transparent 45%),
+			var(--bg-light);
+		color: var(--text-muted);
+		font-size: 1.2rem;
+		font-weight: 700;
+		text-align: center;
+		padding: 1.5rem;
+	}
+
+	.content {
+		max-width: 700px;
+		margin: 2rem 0;
+	}
+
+	.content section {
+		margin: 2rem 0;
+	}
+
+	.content h2 {
+		font-size: 1.3rem;
+		margin: 0 0 0.75rem 0;
+	}
+
+	.section-content :global(p) {
+		margin: 0 0 1rem;
+		line-height: 1.6;
+		color: var(--text-muted);
+	}
+
+	.section-content :global(ul),
+	.section-content :global(ol) {
+		color: var(--text-muted);
+		display: grid;
+		gap: 0.6rem;
+		line-height: 1.55;
+		margin: 0 0 1rem;
+		padding-left: 1.15rem;
+	}
+
+	.section-content :global(a) {
+		color: var(--primary);
+		text-decoration: none;
+	}
+
+	.section-content :global(a:hover) {
+		text-decoration: underline;
+	}
+
+	.tags {
+		list-style: none;
+		padding: 0;
+		margin: 1rem 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.tags li {
+		padding: 0.3rem 0.7rem;
+		border: 1px solid var(--border);
+		border-radius: 3px;
+		font-size: 0.85rem;
+		background: white;
+	}
+
+	.project-stack {
+		margin-bottom: 2rem;
+	}
+
+	.stack-groups {
+		display: grid;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.stack-group h3 {
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--text-muted);
+		margin: 0 0 0.45rem;
+	}
+
+	.gallery {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 1rem;
+		margin: 1.5rem 0;
+	}
+
+	.gallery img {
+		display: block;
+	}
+
+	.cta-links {
+		display: flex;
+		gap: 1rem;
+		flex-wrap: wrap;
+		margin: 2rem 0;
+	}
+
+	.button {
+		display: inline-block;
+		padding: 0.7rem 1.5rem;
+		border: 1px solid var(--primary);
+		border-radius: 4px;
+		font-weight: 600;
+		color: var(--primary);
+		text-decoration: none;
+		transition: all 0.2s;
+	}
+
+	.button:hover {
+		background: var(--primary);
+		color: white;
+		text-decoration: none;
+	}
+
+	@media (max-width: 640px) {
+		.wrapper {
+			padding: 0 1rem;
+		}
+
+		h1 {
+			font-size: 1.8rem;
+		}
+
+		.gallery {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
