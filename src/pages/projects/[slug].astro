@@ -306,8 +306,13 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 
 	.stack-groups {
 		display: grid;
-		gap: 1rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem 2rem;
 		margin-top: 1rem;
+	}
+
+	.stack-group .tags {
+		margin: 0;
 	}
 
 	.stack-group h3 {
@@ -364,6 +369,11 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 
 		.gallery {
 			grid-template-columns: 1fr;
+		}
+
+		.stack-groups {
+			grid-template-columns: 1fr;
+			gap: 1rem;
 		}
 	}
 </style>
