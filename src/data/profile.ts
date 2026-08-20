@@ -80,27 +80,19 @@ export const profile = {
             title: "DWater",
             subtitle: "Desktop application for mine site dewatering planning",
             description: "An Electron desktop application designed to support mine site dewatering planning, calculation workflows, and pump configuration analysis.",
-            stack: ["Electron", "React", "TypeScript", "Python", "Vitest"],
+            stack: ["Electron", "React", "TypeScript", "Python"],
             stackGroups: [
                 {
-                    label: "Desktop App",
-                    items: ["Electron", "TypeScript"],
+                    label: "Desktop Application",
+                    items: ["Electron", "React", "TypeScript", "Tailwind CSS"],
                 },
                 {
-                    label: "Frontend",
-                    items: ["React", "TailwindCSS"],
-                },
-                {
-                    label: "Processing",
+                    label: "Calculation Engine",
                     items: ["Python"],
                 },
                 {
-                    label: "Testing",
-                    items: ["Vitest"],
-                },
-                {
-                    label: "Packaging",
-                    items: ["PyInstaller"],
+                    label: "Build & Testing",
+                    items: ["PyInstaller", "Vitest"],
                 },
             ],
             role: "Sole full-stack developer / technical lead",
@@ -134,23 +126,19 @@ export const profile = {
             title: "Compounding Helper",
             subtitle: "Web app for non-sterile pharmacy compounding documentation",
             description: "A web application for managing pharmacy compounding documentation, including ingredients, safety data, risk assessments, and preparation instructions.",
-            stack: ["Next.js", "React", "TypeScript", "Supabase", "Prisma", "CASL", "Zod"],
+            stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "Prisma"],
             stackGroups: [
                 {
-                    label: "Frontend",
+                    label: "Application",
                     items: ["Next.js", "React", "TypeScript", "SCSS"],
                 },
                 {
-                    label: "Backend",
-                    items: ["Next.js API routes"],
+                    label: "Data & Persistence",
+                    items: ["PostgreSQL", "Supabase", "Prisma"],
                 },
                 {
-                    label: "Database & Auth",
-                    items: ["PostgreSQL", "Supabase", "Supabase Auth", "Prisma"],
-                },
-                {
-                    label: "Authorization",
-                    items: ["CASL"],
+                    label: "Identity & Access",
+                    items: ["Supabase Auth", "CASL"],
                 },
                 {
                     label: "Forms & Validation",
