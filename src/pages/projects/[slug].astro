@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
-import { profile } from '../../data/profile';
+import { formatProjectContext, profile } from '../../data/profile';
 import { marked } from 'marked';
 
 // Generate static paths for all projects
@@ -38,6 +38,7 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 			</div>
 
 			<article>
+				<p class="project-context">{formatProjectContext(currentProject.context)}</p>
 				<h1>{currentProject.title}</h1>
 				{currentProject.subtitle && <p class="subtitle">{currentProject.subtitle}</p>}
 				{
@@ -197,6 +198,13 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 		margin: 1rem 0;
 		line-height: 1.6;
 		color: var(--text-muted);
+	}
+
+	.project-detail .project-context {
+		margin: 0 0 0.3rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+		line-height: 1.4;
 	}
 
 	.project-facts {

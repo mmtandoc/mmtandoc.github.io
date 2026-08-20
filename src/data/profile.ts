@@ -14,6 +14,11 @@ export type ProjectSection = {
     content: string;
 };
 
+export type ProjectContext = {
+    label: string;
+    organization?: string;
+};
+
 export type LabeledItems = {
     label: string;
     items: string[];
@@ -24,6 +29,7 @@ export type Project = {
     title: string;
     subtitle?: string;
     description: string;
+    context: ProjectContext;
     stack: string[];
     stackGroups?: LabeledItems[];
     role?: string;
@@ -35,6 +41,9 @@ export type Project = {
     sections?: ProjectSection[];
     featured?: boolean;
 };
+
+export const formatProjectContext = (context: ProjectContext) =>
+    [context.label, context.organization].filter(Boolean).join(" · ");
 
 export type Experience = {
     role: string;
@@ -80,6 +89,10 @@ export const profile = {
             title: "DWater",
             subtitle: "Desktop application for mine site dewatering planning",
             description: "An Electron desktop application designed to support mine site dewatering planning, calculation workflows, and pump configuration analysis.",
+            context: {
+                label: "Startup project",
+                organization: "Datum Solutions",
+            },
             stack: ["Electron", "React", "TypeScript", "Python"],
             stackGroups: [
                 {
@@ -126,6 +139,9 @@ export const profile = {
             title: "Compounding Helper",
             subtitle: "Web app for non-sterile pharmacy compounding documentation",
             description: "A web application for managing pharmacy compounding documentation, including ingredients, safety data, risk assessments, and preparation instructions.",
+            context: {
+                label: "Personal project",
+            },
             stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Supabase", "Prisma"],
             stackGroups: [
                 {
