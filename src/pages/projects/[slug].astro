@@ -158,8 +158,12 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 		padding: 0 1.5rem;
 	}
 
+	.wrapper > :global(.site-header) {
+		margin-bottom: 1rem;
+	}
+
 	.back {
-		margin-bottom: 2rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.back a {
@@ -174,7 +178,7 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 
 	h1 {
 		font-size: 2.5rem;
-		margin: 1rem 0 0.5rem;
+		margin: 0 0 0.5rem;
 		line-height: 1.1;
 	}
 
@@ -245,7 +249,6 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 	}
 
 	.content {
-		max-width: 700px;
 		margin: 2rem 0;
 	}
 
