@@ -87,8 +87,8 @@ export const profile = {
         {
             slug: "dwater",
             title: "DWater",
-            subtitle: "Desktop application for mine site dewatering planning",
-            description: "An Electron desktop application designed to support mine site dewatering planning, calculation workflows, and pump configuration analysis.",
+            subtitle: "Desktop planning and pump-cost optimization for mine dewatering",
+            description: "A Windows desktop application that turns pit geometry and staged water-level targets into dewatering rates, ranked pump configurations, and cost estimates.",
             context: {
                 label: "Startup project",
                 organization: "Datum Solutions",
@@ -100,36 +100,67 @@ export const profile = {
                     items: ["Electron", "React", "TypeScript", "Tailwind CSS"],
                 },
                 {
-                    label: "Calculation Engine",
-                    items: ["Python"],
+                    label: "Engineering Computation",
+                    items: ["GLPK.js", "Python", "ezdxf", "PyMeshLab", "Trimesh", "NumPy", "SciPy"],
                 },
                 {
-                    label: "Build & Testing",
-                    items: ["PyInstaller", "Vitest"],
+                    label: "Data & Visualization",
+                    items: ["SQLite", "Zod", "Three.js", "Visx"],
+                },
+                {
+                    label: "Testing & Packaging",
+                    items: ["Vitest", "React Testing Library", "PyInstaller", "Electron Builder"],
                 },
             ],
             role: "Sole full-stack developer / technical lead",
             status: "Developed through stakeholder testing and feedback",
             period: "May 2024 – August 2026",
+            image: {
+                src: "/projects/dwater/home-overview.png",
+                alt: "DWater home page with project, pit, and plan lists beside a plan preview",
+                caption: "Projects organize pits and planning scenarios, with a preview of imported geometry, staged targets, and projected water levels.",
+            },
+            screenshots: [
+                {
+                    src: "/projects/dwater/dewatering-plan.png",
+                    alt: "DWater dewatering plan screen with stage constraints and projected water height and volume charts",
+                    caption: "Staged dates and target water levels produce required dewatering rates and projected height and volume curves.",
+                },
+                {
+                    src: "/projects/dwater/pump-cost-optimizer.png",
+                    alt: "DWater pump cost optimizer showing supplier filters and ranked pump configurations",
+                    caption: "Pump configurations are ranked by capacity and monthly cost for each stage, with supplier and energy-price controls.",
+                },
+                {
+                    src: "/projects/dwater/cost-overview.png",
+                    alt: "DWater cost overview showing per-stage pump and pipe costs and the total plan cost",
+                    caption: "Selected configurations roll into stage-level pump, piping, contingency, and total plan costs.",
+                },
+            ],
             sections: [
                 {
                     heading: "Overview",
-                    content: "DWater is a desktop application built for mine site dewatering planning. The application supports structured project, pit, and plan workflows, with calculation-driven outputs and pump optimization features.",
+                    content: "DWater replaces a spreadsheet-based mine dewatering workflow with a structured Windows desktop application. It connects imported pit geometry, staged water-level targets, rainfall estimates, pump selection, and cost analysis so users can move from planning inputs to a practical dewatering plan in one system.",
                 },
                 {
                     heading: "My Role",
-                    content: "I built the application as the sole full-stack developer in a small startup environment, working closely with a mining engineer and non-technical stakeholders to translate manual engineering workflows into software features.",
+                    content: "I built DWater from the ground up as the startup's sole full-stack developer and technical lead. I worked directly with a mining engineer and business stakeholder, turning informal calculation notes, spreadsheet formulas, demonstrations, and iterative feedback into the application architecture and product workflow.",
                 },
                 {
-                    heading: "Implementation",
-                    content: `- Designed the Electron, React, and TypeScript application architecture, including core workflows, routing, project file handling, validation, and user-facing planning screens.
-- Created a versioned JSON project file format with schema validation and migrations to support backward-compatible project data.
-- Integrated a Python processing component for heavier calculation tasks and connected it with the Electron application through background computation workflows.
-- Implemented automated unit and regression tests with Vitest for core calculation logic, validation behavior, and data migrations.`,
+                    heading: "Core Workflow",
+                    content: `- Import DXF pit geometry and generate the height-volume relationship used by the planning calculations.
+- Define staged target dates and water levels, then calculate required dewatering rates with rainfall and pit-capacity constraints.
+- Compare pump configurations by flow capacity, hydraulic head, supplier, and rental and operating costs.
+- Carry selected configurations into a stage-by-stage cost overview and a printable plan report.`,
                 },
                 {
-                    heading: "Technical Focus",
-                    content: "The project involved data modeling, desktop application architecture, calculation workflow design, IPC integration, validation, regression testing, and careful handling of changing engineering inputs.",
+                    heading: "Engineering Highlights",
+                    content: `- Separated the Electron renderer, main process, and Python geometry processor, keeping the UI responsive while long-running DXF work reported progress through IPC.
+- Kept saved projects compatible as the data model evolved by pairing Zod validation with versioned schema migrations.
+- Cached historical rainfall data in SQLite so repeated calculations and on-site workflows could continue without a network connection.
+- Built structured error handling across Electron's IPC boundary so users received actionable messages while diagnostic details remained available for debugging.
+- Reworked pump selection from a custom combinatorial search into an integer linear programming model using GLPK.js, expressing flow, head, supplier, on-site equipment, and pump-count requirements as explicit constraints.
+- Added unit, regression, and component coverage with Vitest and React Testing Library.`,
                 },
             ],
             featured: true,
