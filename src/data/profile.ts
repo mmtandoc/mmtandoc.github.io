@@ -170,15 +170,10 @@ export const profile = {
             period: "July 2022 – March 2024",
             image: {
                 src: "/projects/compounding-helper/compounds-list.png",
-                alt: "Compounding Helper compounds list screen",
-                caption: "Searchable list of linked compounding records",
+                alt: "Searchable list of compounds with linked risk assessments and preparation records",
+                caption: "Compounds, ingredients, risk assessments, and preparation records can be viewed from a single searchable list.",
             },
             screenshots: [
-                {
-                    src: "/projects/compounding-helper/compounds-list.png",
-                    alt: "Searchable list of compounds with linked risk assessments and preparation records",
-                    caption: "Compounds, ingredients, risk assessments, and preparation records can be viewed from a single searchable list.",
-                },
                 {
                     src: "/projects/compounding-helper/new-risk-assessment.png",
                     alt: "New risk assessment form for a compounded medication",
