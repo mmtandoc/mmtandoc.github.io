@@ -59,7 +59,13 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 				{
 					currentProject.image ? (
 						<figure>
-							<img src={currentProject.image.src} alt={currentProject.image.alt} />
+							<a
+								href={currentProject.image.src}
+								class="gallery-link project-image-link"
+								data-description={currentProject.image.caption}
+							>
+								<img src={currentProject.image.src} alt={currentProject.image.alt} />
+							</a>
 							{currentProject.image.caption && <figcaption>{currentProject.image.caption}</figcaption>}
 						</figure>
 					) : (
@@ -108,9 +114,12 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 								<div class="gallery">
 									{currentProject.screenshots.map((screenshot) => {
 										return (
-											<a href={screenshot.src} class="gallery-link" data-caption={screenshot.caption}>
-												<img src={screenshot.src} alt={screenshot.alt} />
-											</a>
+											<figure class="gallery-item">
+												<a href={screenshot.src} class="gallery-link" data-description={screenshot.caption}>
+													<img src={screenshot.src} alt={screenshot.alt} loading="lazy" />
+												</a>
+												{screenshot.caption && <figcaption>{screenshot.caption}</figcaption>}
+											</figure>
 										);
 									})}
 								</div>
@@ -141,6 +150,8 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 
 	GLightbox({
 		selector: '.gallery-link',
+		descPosition: 'bottom',
+		moreLength: 0,
 	});
 </script>
 
@@ -237,6 +248,11 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 		height: auto;
 		border-radius: 6px;
 		border: 1px solid var(--border);
+	}
+
+	.project-image-link {
+		display: block;
+		cursor: zoom-in;
 	}
 
 	.project-placeholder {
@@ -343,6 +359,55 @@ const renderMarkdown = (content: string) => marked.parse(content, { async: false
 
 	.gallery img {
 		display: block;
+	}
+
+	.gallery-item {
+		margin: 0;
+	}
+
+	.gallery-item figcaption {
+		margin-top: 0.6rem;
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+
+	:global(#glightbox-body.glightbox-container.glightbox-clean .gslide-description.description-bottom) {
+		border: 1px solid #e0e0e0;
+		border-top: 0;
+		border-radius: 0 0 4px 4px;
+		background: #fff;
+	}
+
+	:global(#glightbox-body.glightbox-container.glightbox-clean .gdesc-inner) {
+		padding: 0.75rem 1rem 0.85rem;
+	}
+
+	:global(#glightbox-body.glightbox-container.glightbox-clean .gslide-desc) {
+		margin: 0;
+		font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+		font-size: 0.95rem;
+		font-weight: 400;
+		line-height: 1.5;
+		color: #666;
+	}
+
+	:global(.glightbox-mobile #glightbox-body.glightbox-container.glightbox-clean .gslide-description.description-bottom) {
+		padding: 0.75rem 1rem calc(0.85rem + env(safe-area-inset-bottom));
+		border: 1px solid #e0e0e0;
+		border-radius: 4px;
+		background: rgba(255, 255, 255, 0.97);
+	}
+
+	:global(.glightbox-mobile #glightbox-body.glightbox-container.glightbox-clean .gslide-desc) {
+		color: #666;
+	}
+
+	@media (min-width: 769px) {
+		:global(#glightbox-body.glightbox-container.glightbox-clean .gslide-image img) {
+			max-width: min(1200px, calc(100vw - 7rem));
+			max-height: calc(100vh - 8rem) !important;
+			border-radius: 4px 4px 0 0;
+		}
 	}
 
 	.cta-links {
